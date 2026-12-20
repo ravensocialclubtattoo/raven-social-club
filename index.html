@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://ravensocialclubtattoo.com/wood-logo-v3.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raven Social Club</title>
-<meta name="claude:search" content="A website for a traditional tattoo studio with its artists, events calendar, opening hours, location and an appointment request form. Visitors read about the shop, see each artist, check hours and send a tattoo appointment request to the shop by email or Instagram. Visitors can read customer reviews and leave their own, browse a social events calendar and leave an email to hear about events. It looks like a black and white engraving, like an antique tattoo parlor sign, with a wood-burned raven logo and purple accents.">
+<meta name="claude:search" content="A website for a traditional tattoo studio with its artists, events calendar, opening hours, location and an appointment request form. Visitors read about the shop, see each artist, check hours and send a tattoo appointment request to the shop by email or Instagram. Visitors can browse tattoo photos, submit a photo of their own, read customer reviews and leave their own, browse a social events calendar and leave an email to hear about events. It looks like a black and white engraving, like an antique tattoo parlor sign, with a wood-burned raven logo and purple accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
@@ -74,6 +74,16 @@ nav .links .cta{border:1px solid var(--acc);background:var(--acc);color:#fff;pad
 .tags li{border:1px solid var(--rule);padding:3px 10px;font-size:14px;color:#d6d4cc}
 .artist p{margin:0;color:#d6d4cc}
 .artist .ig{margin-top:auto;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--acc2)}
+/* photos */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 34px}@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--rule)}
+.share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-7px;padding:clamp(22px,3.5vw,40px);background:var(--bg2)}
+@media(max-width:820px){.share{grid-template-columns:minmax(0,1fr)}}
+.share h3{font-size:30px}
+.share p{margin:0;color:#d6d4cc}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--acc)}
+#pok{color:var(--acc2);font-weight:600;min-height:1.2em;margin:10px 0 0}
 /* reviews */
 .revs{columns:3 280px;column-gap:24px;margin:22px 0 30px}
 .rev{border:1px solid var(--rule);background:var(--bg2);padding:24px;margin:0 0 24px;display:flex;flex-direction:column;gap:12px;break-inside:avoid}
@@ -159,7 +169,7 @@ footer a{color:var(--ink)}
 <nav><div class="wrap">
   <a class="home" href="#top"><img src="raven-logo.webp" alt="" width="40" height="40">Raven Social Club</a>
   <span class="links">
-    <a href="#shop">The shop</a><a href="#artists">Artists</a><a href="#reviews">Reviews</a><a href="#events">Events</a><a href="#hours">Hours</a><a class="cta" href="#book">Book</a>
+    <a href="#shop">The shop</a><a href="#artists">Artists</a><a href="#photos">Photos</a><a href="#reviews">Reviews</a><a href="#events">Events</a><a href="#hours">Hours</a><a class="cta" href="#book">Book</a>
   </span>
 </div></nav>
 
@@ -228,6 +238,43 @@ footer a{color:var(--ink)}
           <a class="ig" href="https://www.instagram.com/marisatattoos/">@marisatattoos on Instagram</a>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="photos band" id="photos">
+  <div class="wrap">
+    <p class="orn">◆</p>
+    <h2>Photos</h2>
+    <div class="gal">
+      <img src="photos/coil-machine.webp" alt="An artist tattooing a leg with a coil machine at the shop" loading="lazy" width="600" height="750">
+      <img src="photos/gator-sun.webp" alt="Color tattoo of a smiling alligator, a palm tree and a sun on a calf" loading="lazy" width="600" height="750">
+      <img src="photos/moth-forearm.webp" alt="Traditional color moth and butterfly tattoos on a forearm" loading="lazy" width="600" height="750">
+      <img src="photos/rose-shoulder.webp" alt="Black and grey rose tattoo on a shoulder blade" loading="lazy" width="600" height="750">
+      <img src="photos/at-work.webp" alt="An artist tattooing a smiling client in rainbow glasses at the shop" loading="lazy" width="600" height="750">
+      <img src="photos/get-what-you-get.webp" alt="The shop's gumball machine for Get What You Get tattoos, $60 color or black and grey" loading="lazy" width="600" height="750">
+    </div>
+
+    <div class="share" id="share">
+      <div>
+        <h3>Got a Social Club tattoo?</h3>
+        <p>Send us a photo. We'll look it over, and if it's a fit we'll post it here. You can ask us to leave your name off.</p>
+      </div>
+      <form id="pf" action="https://formsubmit.co/tattooravenclub@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="Photo submission for the website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://ravensocialclubtattoo.com/#shared">
+        <div class="fields">
+          <div class="full"><label for="pfile">Photo</label><input id="pfile" name="attachment" type="file" accept="image/*" required></div>
+          <div><label for="pname">Name <em>(optional)</em></label><input id="pname" name="name" autocomplete="name"></div>
+          <div><label for="pig">Instagram <em>(optional)</em></label><input id="pig" name="instagram" placeholder="@yourhandle"></div>
+          <div><label for="part">Artist</label><select id="part" name="artist"><option>Darryn</option><option>Marisa</option><option>Not sure</option></select></div>
+          <div><label for="pnote">Anything to add <em>(optional)</em></label><input id="pnote" name="note" placeholder="Healed, 2 years old"></div>
+          <label class="chk full" for="panon"><input type="checkbox" id="panon" name="post_anonymously" value="Yes, post without my name"> Post it without my name</label>
+          <label class="chk full" for="pok2"><input type="checkbox" id="pok2" name="permission" value="Yes" required> This is my tattoo and my photo, and Raven Social Club can post it on its website and social media.</label>
+        </div>
+        <p class="err" id="perr" role="alert"></p>
+        <button class="btn red" type="submit" id="pgo">Send photo</button>
+        <p id="pok" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -385,6 +432,27 @@ footer a{color:var(--ink)}
     ok.textContent=good?"You're signed up.":"That didn't go through. Try again, or DM us on Instagram.";
     if(good)m.value="";
   });
+
+  // Photo share form: shrink big photos so they fit the email service's 10 MB limit
+  const pf=document.getElementById("pf"),pfile=document.getElementById("pfile"),perr=document.getElementById("perr");
+  pfile.addEventListener("change",async()=>{
+    const f0=pfile.files[0];perr.textContent="";
+    if(!f0||f0.size<4e6)return;
+    try{
+      const bmp=await createImageBitmap(f0),k=Math.min(1,2400/Math.max(bmp.width,bmp.height));
+      const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+      c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+      const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.86));
+      const dt=new DataTransfer();dt.items.add(new File([blob],(f0.name||"photo").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}));pfile.files=dt.files;
+    }catch(e){if(f0.size>9.5e6)perr.textContent="That photo is too big. Try a smaller one or a screenshot of it.";}
+  });
+  pf.addEventListener("submit",e=>{
+    if(!pfile.files.length){e.preventDefault();perr.textContent="Please choose a photo.";return}
+    if(!document.getElementById("pok2").checked){e.preventDefault();perr.textContent="Please check the permission box.";return}
+    if(pfile.files[0].size>9.8e6){e.preventDefault();perr.textContent="That photo is too big. Try a smaller one or a screenshot of it.";return}
+    const b=document.getElementById("pgo");b.textContent="Sending...";
+  });
+  if(location.hash==="#shared"){document.getElementById("pok").textContent="Thanks! We got your photo.";setTimeout(()=>document.getElementById("share").scrollIntoView({block:"center"}),50);}
 
   // Reviews: [stars, "quote", "Name", "Google" or "Yelp"]
   const revs=[
