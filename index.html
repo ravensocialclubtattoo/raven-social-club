@@ -96,6 +96,15 @@ dialog.pf::backdrop{background:rgba(0,0,0,.8)}
 .pf .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .pf .grid img{width:100%;height:auto;border:1px solid var(--rule)}
 .pf .note{margin-top:16px}
+.share .fine{font-size:13px;color:var(--mute);margin-top:12px}
+.pick{display:flex;align-items:center;justify-content:center;min-height:120px;border:1px dashed #666;cursor:pointer;font:400 26px 'IM Fell English',serif;color:var(--ink);text-align:center;padding:16px;margin:0;position:relative}
+.pick:hover,.pick:focus-within{border-color:var(--acc2);color:var(--acc2)}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+[hidden]{display:none!important}
+.pv{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
+.pv img{width:84px;height:84px;object-fit:cover;border:1px solid var(--rule)}
+.pv span{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+#pmore{margin-top:18px}
 /* reviews */
 .revs{columns:3 280px;column-gap:24px;margin:22px 0 30px}
 .rev{border:1px solid var(--rule);background:var(--bg2);padding:24px;margin:0 0 24px;display:flex;flex-direction:column;gap:12px;break-inside:avoid}
@@ -271,11 +280,14 @@ footer a{color:var(--ink)}
       <div>
         <h3>Got a Social Club tattoo?</h3>
         <p>Send us a photo. We'll look it over, and if it's a fit we'll post it here. You can ask us to leave your name off.</p>
+        <p class="fine">All posts are at the discretion of management. Not every submitted photo will be posted.</p>
       </div>
       <form id="pf" action="https://formsubmit.co/tattooravenclub@gmail.com" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="_subject" value="Photo submission for the website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://ravensocialclubtattoo.com/#shared">
+        <label class="pick" for="pfile"><span id="ppick">Upload a photo</span><input id="pfile" name="attachment" type="file" accept="image/*" required></label>
+        <div class="pv" id="pv" hidden><img id="pimg" alt="Your photo"><span id="pfn"></span></div>
+        <div id="pmore" hidden>
         <div class="fields">
-          <div class="full"><label for="pfile">Photo</label><input id="pfile" name="attachment" type="file" accept="image/*" required></div>
           <div><label for="pname">Name <em>(optional)</em></label><input id="pname" name="name" autocomplete="name"></div>
           <div><label for="pig">Instagram <em>(optional)</em></label><input id="pig" name="instagram" placeholder="@yourhandle"></div>
           <div><label for="part">Artist</label><select id="part" name="artist"><option>Darryn</option><option>Marisa</option><option>Not sure</option></select></div>
@@ -283,9 +295,9 @@ footer a{color:var(--ink)}
           <label class="chk full" for="panon"><input type="checkbox" id="panon" name="post_anonymously" value="Yes, post without my name"> Post it without my name</label>
           <label class="chk full" for="pok2"><input type="checkbox" id="pok2" name="permission" value="Yes" required> This is my tattoo and my photo, and Raven Social Club can post it on its website and social media.</label>
         </div>
-        <p class="note" style="margin:14px 0 0">All posts are at the discretion of management. Not every submitted photo will be posted.</p>
         <p class="err" id="perr" role="alert"></p>
         <button class="btn red" type="submit" id="pgo">Send photo</button>
+        </div>
         <p id="pok" role="status"></p>
       </form>
     </div>
@@ -465,6 +477,14 @@ footer a{color:var(--ink)}
       const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.86));
       const dt=new DataTransfer();dt.items.add(new File([blob],(f0.name||"photo").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}));pfile.files=dt.files;
     }catch(e){if(f0.size>9.5e6)perr.textContent="That photo is too big. Try a smaller one or a screenshot of it.";}
+  });
+  pfile.addEventListener("change",()=>{
+    const f1=pfile.files[0];if(!f1)return;
+    try{document.getElementById("pimg").src=URL.createObjectURL(f1)}catch(e){}
+    document.getElementById("pfn").textContent=f1.name||"Your photo";
+    document.getElementById("ppick").textContent="Choose a different photo";
+    document.getElementById("pv").hidden=false;
+    const more=document.getElementById("pmore");if(more.hidden){more.hidden=false;document.getElementById("pname").focus({preventScroll:true});}
   });
   pf.addEventListener("submit",e=>{
     if(!pfile.files.length){e.preventDefault();perr.textContent="Please choose a photo.";return}
