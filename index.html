@@ -75,8 +75,8 @@ nav .links .cta{border:1px solid var(--acc);background:var(--acc);color:#fff;pad
 .artist p{margin:0;color:#d6d4cc}
 .artist .ig{margin-top:auto;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--acc2)}
 /* reviews */
-.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:22px 0 30px}
-.rev{border:1px solid var(--rule);background:var(--bg2);padding:24px;margin:0;display:flex;flex-direction:column;gap:12px}
+.revs{columns:3 280px;column-gap:24px;margin:22px 0 30px}
+.rev{border:1px solid var(--rule);background:var(--bg2);padding:24px;margin:0 0 24px;display:flex;flex-direction:column;gap:12px;break-inside:avoid}
 .rev .stars{color:var(--acc2);letter-spacing:2px;font-size:18px}
 .rev blockquote{margin:0;font:400 20px/1.4 'IM Fell English',serif}
 .rev figcaption{color:var(--mute);font-size:14px;margin-top:auto}
@@ -388,6 +388,11 @@ footer a{color:var(--ink)}
 
   // Reviews: [stars, "quote", "Name", "Google" or "Yelp"]
   const revs=[
+    [5, "i just got my first tattoo here yesterday and it was such a comfortable experience. i was nervous because i had gone to get my first tattoo by myself, but darryn made the environment so welcoming. the energy was truly worth it and i can say that i also love the tattoo! darryn did an amazing job. definitely a chill place, staff is so welcoming too, very good first tattoo", "Adrianna K.", "Google"],
+    [5, "Marisa did such an exceptional job on my first tattoo with her. I'm really looking forward to seeing how this looks with color and to our future together planning out my next tattoo.", "Sarah S.", "Google"],
+    [5, "Halloween/Anniversary tattoos with my wife for the second year in a row! Great experience and great flash art choices. The owner is fantastic. So friendly and helpful.", "Christopher A.", "Google"],
+    [5, "Great atmosphere! Went for Friday the 13th $20 tattoos and I loved that the design you pick gets removed from the board. I’d come here again!", "Jessica R.", "Google"],
+    [5, "This place has a very chill atmosphere and very cool tattoo artists! Did great work and had me laughing whole time. Definitely coming back, this place rocks!", "Angela S.", "Google"]
   ];
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const rv=document.getElementById("revs");
