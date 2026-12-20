@@ -238,9 +238,10 @@ footer a{color:var(--ink)}
         <p>Leave your email and we'll let you know about paint nights, flash days and other special events at the shop.</p>
       </div>
       <div>
-        <form id="jf" novalidate>
+        <form id="jf" novalidate action="https://formsubmit.co/tattooravenclub@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New events sign-up"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://ravensocialclubtattoo.com/#joined">
           <label for="jmail" style="position:absolute;left:-9999px">Email address</label>
-          <input id="jmail" type="email" autocomplete="email" placeholder="you@example.com">
+          <input id="jmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
           <button class="btn" type="submit">Sign me up</button>
         </form>
         <p class="ok" id="jok" role="status"></p>
@@ -283,7 +284,8 @@ footer a{color:var(--ink)}
     </div>
 
     <div>
-      <form id="f" novalidate>
+      <form id="f" novalidate action="https://formsubmit.co/tattooravenclub@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Appointment request from the website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://ravensocialclubtattoo.com/#thanks">
         <div class="fields">
           <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
           <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
@@ -354,12 +356,14 @@ footer a{color:var(--ink)}
   document.getElementById("evs").innerHTML=evs.map(([d,n,t,x])=>{const [y,m,dd]=d.split("-").map(Number);return [new Date(y,m-1,dd),n,t,x]})
     .filter(e=>e[0]>=today).map(([d,n,t,x])=>`<article class="ev"><div class="d"><span>${mon[d.getMonth()]}</span><b>${d.getDate()}</b><span>${wd[d.getDay()]}</span></div><div class="b"><h3>${n}</h3><p class="when">${t}</p><p>${x}</p></div></article>`).join("")||"<p>New events are on the way. Sign up below and you'll be the first to hear.</p>";
   const MAIL="https://formsubmit.co/ajax/tattooravenclub@gmail.com";
-  const send=async data=>{try{const r=await fetch(MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_template:"table",_captcha:"false",...data})});return r.ok}catch(e){return false}};
+  const send=async data=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(MAIL,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_template:"table",_captcha:"false",...data})});const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)==="true"}catch(e){return false}finally{clearTimeout(t)}};
+  const post=form=>{try{HTMLFormElement.prototype.submit.call(form);return true}catch(e){return false}};
   document.getElementById("jf").addEventListener("submit",async e=>{
     e.preventDefault();const m=document.getElementById("jmail"),ok=document.getElementById("jok");
     if(!/^\S+@\S+\.\S+$/.test(m.value.trim())){ok.textContent="Please enter a valid email address.";return}
     ok.textContent="Signing you up...";
     const good=await send({_subject:"New events sign-up",email:m.value.trim(),list:"Events"});
+    if(!good&&location.protocol==="https:"&&post(document.getElementById("jf")))return;
     ok.textContent=good?"You're on the list. See you at the next one.":"That didn't go through. Try again, or DM us on Instagram.";
     if(good)m.value="";
   });
@@ -391,14 +395,17 @@ footer a{color:var(--ink)}
     showDMs(artist);
     const go=document.getElementById("go");go.disabled=true;go.textContent="Sending...";
     const good=await send({_subject:"Appointment request: "+val("name")+" ("+artist+")",name:val("name"),phone:val("phone"),instagram:val("ig"),email:val("email"),artist,idea:val("idea"),placement:val("place"),size:val("size"),color:val("color"),days:val("when")});
+    if(!good&&location.protocol==="https:"){f.querySelector("input[name=_subject]").value="Appointment request: "+val("name")+" ("+artist+")";if(post(f))return;}
     go.disabled=false;go.textContent="Send my request";
     const ok=await copy();
     document.getElementById("sh").textContent=good?"Request sent":"Almost there";
     document.getElementById("copied").textContent=good?"The shop has your request and will be in touch. Want a faster answer? Your request is copied, so tap a button below and paste it into an Instagram message.":(ok?"We couldn't send it from here, but your request is copied. Tap a button below, paste it into an Instagram message and hit send.":"We couldn't send it from here. Copy the request below, tap a button to open Instagram, paste it in and hit send.");
     f.hidden=true;sent.hidden=false;sent.scrollIntoView({block:"start"});
   });
+  if(location.hash==="#thanks"){showDMs("First available");document.getElementById("msg").hidden=true;document.getElementById("copy").hidden=true;document.getElementById("copied").textContent="The shop has your request and will be in touch. Want a faster answer? Message us on Instagram too.";f.hidden=true;sent.hidden=false;setTimeout(()=>sent.scrollIntoView({block:"start"}),50);}
+  if(location.hash==="#joined"){document.getElementById("jok").textContent="You're on the list. See you at the next one.";setTimeout(()=>document.getElementById("signup").scrollIntoView({block:"center"}),50);}
   document.getElementById("copy").addEventListener("click",async()=>{const b=document.getElementById("copy");b.textContent=await copy()?"Copied":"Select the text above to copy";});
-  document.getElementById("again").addEventListener("click",()=>{f.reset();sent.hidden=true;f.hidden=false;document.getElementById("copy").textContent="Copy request again";});
+  document.getElementById("again").addEventListener("click",()=>{f.reset();document.getElementById("msg").hidden=false;document.getElementById("copy").hidden=false;sent.hidden=true;f.hidden=false;document.getElementById("copy").textContent="Copy request again";});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
