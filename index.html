@@ -63,6 +63,15 @@ nav .links .cta{border:1px solid var(--acc);background:var(--acc);color:#fff;pad
 .tile{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-7px;padding:30px 28px;background:var(--bg2)}
 .tile .mark{color:var(--acc2);font-size:14px;margin-bottom:6px}
 .tile p{margin:0;color:#d6d4cc}
+.pol-link{grid-column:1/-1;margin:0;text-align:center}
+.pol-link a{color:var(--acc2);font-family:"IM Fell English",serif;font-size:20px;text-decoration:underline;text-underline-offset:4px}
+.pol-link a:hover{color:var(--ink)}
+dialog.pf.pol{width:min(680px,94vw)}
+.pol ul{list-style:none;margin:0;padding:0}
+.pol li{position:relative;padding:10px 0 10px 26px;border-top:1px solid var(--rule);color:#d6d4cc}
+.pol li:first-child{border-top:0}
+.pol li::before{content:"◆";position:absolute;left:0;top:11px;color:var(--acc2);font-size:12px}
+.pol li b{color:var(--ink);font-weight:600}
 /* artists */
 .artists{background:var(--bg2);border-block:3px double var(--rule)}
 .artists .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px;margin-top:24px}
@@ -242,6 +251,7 @@ footer a{color:var(--ink)}
       <h3>Walk-ins welcome</h3>
       <p>Book ahead by phone, Instagram or the form below, or just walk in during open hours.</p>
     </div>
+    <p class="pol-link"><a href="#policies" id="polopen">Read shop policies here</a></p>
   </div>
 </section>
 
@@ -430,6 +440,26 @@ footer a{color:var(--ink)}
   <p class="note" id="pfn"></p>
 </dialog>
 
+<dialog class="pf pol" id="pold" aria-labelledby="polt">
+  <div class="top"><h3 id="polt">Shop policies</h3><button class="btn ghost sm" type="button" id="polx">Close</button></div>
+  <ul>
+    <li><b>$150</b> per hour</li>
+    <li><b>$80</b> minimum</li>
+    <li><b>$150</b> minimum on hands, neck or face, and these require a deposit</li>
+    <li>2% will be added for credit card payments</li>
+    <li>Some tattoos require a deposit. Your artist will let you know if a deposit is needed.</li>
+    <li>Deposits are <b>cash only</b> and <b>non-refundable</b></li>
+    <li>Deposits are not extra and go towards your first session</li>
+    <li>If you no call, no show your appointment, your deposit is void and an additional deposit is required for any additional appointments</li>
+    <li>Please let us know <b>24 hours</b> in advance if you need to cancel or reschedule your appointment</li>
+    <li>No one under 18</li>
+    <li>Valid ID is required for all procedures. No exceptions.</li>
+    <li>No one under the influence of drugs or alcohol</li>
+    <li>We reserve the right to refuse service to anyone at any time</li>
+    <li>You will receive aftercare and touch-up information after your tattoo. Please read it and ask your artist any questions.</li>
+  </ul>
+</dialog>
+
 <footer class="band">
   <div class="wrap">
     <span class="home"><img src="raven-logo.webp" alt="" width="64" height="64">Raven Social Club</span>
@@ -530,6 +560,13 @@ footer a{color:var(--ink)}
   }));
   document.getElementById("pfx").addEventListener("click",()=>pfd.close?pfd.close():pfd.removeAttribute("open"));
   pfd.addEventListener("click",e=>{if(e.target===pfd)pfd.close()});
+  const pold=document.getElementById("pold");
+  const polOpen=()=>{if(pold.open)return;if(pold.showModal)pold.showModal();else pold.setAttribute("open","")};
+  const polClose=()=>{pold.close?pold.close():pold.removeAttribute("open");if(location.hash==="#policies")history.replaceState(null,"",location.pathname+location.search)};
+  document.getElementById("polopen").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"","#policies");polOpen()});
+  document.getElementById("polx").addEventListener("click",polClose);
+  pold.addEventListener("click",e=>{if(e.target===pold)polClose()});
+  if(location.hash==="#policies")polOpen();
 
   // Reviews: [stars, "quote", "Name", "Google" or "Yelp"]
   const revs=[
