@@ -65,7 +65,7 @@ nav .links .cta{border:1px solid var(--acc);background:var(--acc);color:#fff;pad
 .artists{background:var(--bg2);border-block:3px double var(--rule)}
 .artists .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px;margin-top:24px}
 .artist{border:1px solid var(--rule);background:var(--bg);display:flex;flex-direction:column}
-.artist img{width:100%;aspect-ratio:1000/354;object-fit:cover;border-bottom:3px double var(--rule)}
+.artist img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:3px double var(--rule)}
 .artist .body{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .artist h3{font-size:32px;margin:0}
 .big{font:400 52px/1 'IM Fell English',serif;margin:0;color:var(--acc2)}
@@ -75,7 +75,7 @@ nav .links .cta{border:1px solid var(--acc);background:var(--acc);color:#fff;pad
 .artist p{margin:0;color:#d6d4cc}
 .artist .ig{margin-top:auto;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--acc2)}
 /* photos */
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 34px}@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 34px}@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--rule)}
 .share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-7px;padding:clamp(22px,3.5vw,40px);background:var(--bg2)}
 @media(max-width:820px){.share{grid-template-columns:minmax(0,1fr)}}
@@ -219,7 +219,7 @@ footer a{color:var(--ink)}
     <h2>The artists</h2>
     <div class="grid">
       <article class="artist">
-        <img src="wings.webp" width="1000" height="354" alt="" loading="lazy">
+        <img src="photos/coil-machine.webp" width="720" height="871" alt="Darryn tattooing a leg with a coil machine" loading="lazy" style="object-position:50% 12%">
         <div class="body">
           <h3>Darryn Kennedy</h3>
           <p class="big">30+<small>years tattooing</small></p>
@@ -229,7 +229,7 @@ footer a{color:var(--ink)}
         </div>
       </article>
       <article class="artist">
-        <img src="roses.webp" width="1000" height="354" alt="" loading="lazy">
+        <img src="photos/at-work.webp" width="720" height="798" alt="Marisa tattooing a client in rainbow glasses" loading="lazy" style="object-position:50% 25%">
         <div class="body">
           <h3>Marisa Reyes</h3>
           <p class="big">7<small>years tattooing</small></p>
@@ -247,11 +247,9 @@ footer a{color:var(--ink)}
     <p class="orn">◆</p>
     <h2>Photos</h2>
     <div class="gal">
-      <img src="photos/coil-machine.webp" alt="An artist tattooing a leg with a coil machine at the shop" loading="lazy" width="600" height="750">
       <img src="photos/gator-sun.webp" alt="Color tattoo of a smiling alligator, a palm tree and a sun on a calf" loading="lazy" width="600" height="750">
       <img src="photos/moth-forearm.webp" alt="Traditional color moth and butterfly tattoos on a forearm" loading="lazy" width="600" height="750">
       <img src="photos/rose-shoulder.webp" alt="Black and grey rose tattoo on a shoulder blade" loading="lazy" width="600" height="750">
-      <img src="photos/at-work.webp" alt="An artist tattooing a smiling client in rainbow glasses at the shop" loading="lazy" width="600" height="750">
       <img src="photos/get-what-you-get.webp" alt="The shop's gumball machine for Get What You Get tattoos, $60 color or black and grey" loading="lazy" width="600" height="750">
     </div>
 
