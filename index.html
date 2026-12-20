@@ -9,7 +9,7 @@
 <meta property="og:image" content="logo.webp">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raven Social Club</title>
-<meta name="claude:search" content="A website for a traditional tattoo studio with its artists, events calendar, opening hours, location and an appointment request form. Visitors read about the shop, see each artist, check hours and send a tattoo appointment request to the shop by email or Instagram. Visitors can also browse a social events calendar and leave an email to hear about events. It looks like a black and white engraving, like an antique tattoo parlor sign, with a white raven logo outlined in purple and purple accents.">
+<meta name="claude:search" content="A website for a traditional tattoo studio with its artists, events calendar, opening hours, location and an appointment request form. Visitors read about the shop, see each artist, check hours and send a tattoo appointment request to the shop by email or Instagram. Visitors can read customer reviews and leave their own, browse a social events calendar and leave an email to hear about events. It looks like a black and white engraving, like an antique tattoo parlor sign, with a white raven logo outlined in purple and purple accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
@@ -74,6 +74,14 @@ nav .links .cta{border:1px solid var(--acc);background:var(--acc);color:#fff;pad
 .tags li{border:1px solid var(--rule);padding:3px 10px;font-size:14px;color:#d6d4cc}
 .artist p{margin:0;color:#d6d4cc}
 .artist .ig{margin-top:auto;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--acc2)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:22px 0 30px}
+.rev{border:1px solid var(--rule);background:var(--bg2);padding:24px;margin:0;display:flex;flex-direction:column;gap:12px}
+.rev .stars{color:var(--acc2);letter-spacing:2px;font-size:18px}
+.rev blockquote{margin:0;font:400 20px/1.4 'IM Fell English',serif}
+.rev figcaption{color:var(--mute);font-size:14px;margin-top:auto}
+.ask{display:flex;flex-wrap:wrap;gap:18px;align-items:center;border-top:3px double var(--rule);padding-top:26px}
+.ask p{margin:0 auto 0 0;max-width:40ch;color:#d6d4cc}
 /* events */
 .evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:20px}
 .ev{border:1px solid var(--rule);display:grid;grid-template-columns:92px minmax(0,1fr);background:var(--bg2)}
@@ -151,7 +159,7 @@ footer a{color:var(--ink)}
 <nav><div class="wrap">
   <a class="home" href="#top"><img src="logo.webp" alt="" width="40" height="40">Raven Social Club</a>
   <span class="links">
-    <a href="#shop">The shop</a><a href="#artists">Artists</a><a href="#events">Events</a><a href="#hours">Hours</a><a class="cta" href="#book">Book</a>
+    <a href="#shop">The shop</a><a href="#artists">Artists</a><a href="#reviews">Reviews</a><a href="#events">Events</a><a href="#hours">Hours</a><a class="cta" href="#book">Book</a>
   </span>
 </div></nav>
 
@@ -222,6 +230,19 @@ footer a{color:var(--ink)}
       </article>
     </div>
     <p class="note">Portfolio photos from each artist's Instagram go here once the shop sends them over.</p>
+  </div>
+</section>
+
+<section class="reviews band" id="reviews">
+  <div class="wrap">
+    <p class="orn">◆</p>
+    <h2>Word around town</h2>
+    <div class="revs" id="revs"></div>
+    <div class="ask">
+      <p>Been in for a tattoo? Tell people how it went. It means a lot to a small shop.</p>
+      <a class="btn" id="greview" href="https://www.google.com/maps/search/?api=1&query=Raven+Social+Club+11327+Starkey+Rd+Largo+FL">Review us on Google</a>
+      <a class="btn ghost" href="https://www.yelp.com/biz/raven-social-club-tattoo-and-piercing-largo">See us on Yelp</a>
+    </div>
   </div>
 </section>
 
@@ -367,6 +388,14 @@ footer a{color:var(--ink)}
     ok.textContent=good?"You're on the list. See you at the next one.":"That didn't go through. Try again, or DM us on Instagram.";
     if(good)m.value="";
   });
+
+  // Reviews: [stars, "quote", "Name", "Google" or "Yelp"]
+  const revs=[
+  ];
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const rv=document.getElementById("revs");
+  if(revs.length) rv.innerHTML=revs.map(([n,q,w,src])=>`<figure class="rev"><div class="stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}</div><blockquote>${esc(q)}</blockquote><figcaption>${esc(w)} on ${esc(src)}</figcaption></figure>`).join("");
+  else rv.remove();
 
   const handles={shop:"ravensocialclubtattoo",Darryn:"avisibleghost",Marisa:"marisatattoos"};
   const f=document.getElementById("f"),sent=document.getElementById("sent"),err=document.getElementById("err");
