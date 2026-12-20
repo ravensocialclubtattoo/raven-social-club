@@ -356,7 +356,7 @@ footer a{color:var(--ink)}
   document.getElementById("evs").innerHTML=evs.map(([d,n,t,x])=>{const [y,m,dd]=d.split("-").map(Number);return [new Date(y,m-1,dd),n,t,x]})
     .filter(e=>e[0]>=today).map(([d,n,t,x])=>`<article class="ev"><div class="d"><span>${mon[d.getMonth()]}</span><b>${d.getDate()}</b><span>${wd[d.getDay()]}</span></div><div class="b"><h3>${n}</h3><p class="when">${t}</p><p>${x}</p></div></article>`).join("")||"<p>New events are on the way. Sign up below and you'll be the first to hear.</p>";
   const MAIL="https://formsubmit.co/ajax/tattooravenclub@gmail.com";
-  const send=async data=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(MAIL,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_template:"table",_captcha:"false",...data})});const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)==="true"}catch(e){return false}finally{clearTimeout(t)}};
+  const send=async data=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(MAIL,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_template:"table",_captcha:"false",...data})});const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)==="true"}catch(e){return false}finally{clearTimeout(t)}};
   const post=form=>{try{HTMLFormElement.prototype.submit.call(form);return true}catch(e){return false}};
   document.getElementById("jf").addEventListener("submit",async e=>{
     e.preventDefault();const m=document.getElementById("jmail"),ok=document.getElementById("jok");
