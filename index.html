@@ -84,6 +84,16 @@ nav .links .cta{border:1px solid var(--acc);background:var(--acc);color:#fff;pad
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0}
 .chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--acc)}
 #pok{color:var(--acc2);font-weight:600;min-height:1.2em;margin:10px 0 0}
+/* portfolio */
+.artist .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn.sm{min-height:44px;padding:6px 16px;font-size:15px}
+dialog.pf{background:var(--bg);color:var(--ink);border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-7px;padding:clamp(18px,3vw,32px);width:min(1000px,94vw);max-height:90vh;overflow:auto}
+dialog.pf::backdrop{background:rgba(0,0,0,.8)}
+.pf .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.pf .top h3{margin:0;font-size:30px}
+.pf .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.pf .grid img{width:100%;height:auto;border:1px solid var(--rule)}
+.pf .note{margin-top:16px}
 /* reviews */
 .revs{columns:3 280px;column-gap:24px;margin:22px 0 30px}
 .rev{border:1px solid var(--rule);background:var(--bg2);padding:24px;margin:0 0 24px;display:flex;flex-direction:column;gap:12px;break-inside:avoid}
@@ -221,7 +231,7 @@ footer a{color:var(--ink)}
       <article class="artist">
         <img src="photos/coil-machine.webp" width="720" height="871" alt="Darryn tattooing a leg with a coil machine" loading="lazy" style="object-position:50% 12%">
         <div class="body">
-          <h3>Darryn Kennedy</h3>
+          <div class="head"><h3>Darryn Kennedy</h3><button class="btn ghost sm" type="button" data-pf="Darryn">Portfolio</button></div>
           <p class="big">30+<small>years tattooing</small></p>
           <ul class="tags"><li>All styles</li><li>Veteran</li><li>Painter</li><li>Photographer</li><li>Videographer</li></ul>
           <p>Darryn owns the shop and has been tattooing for over 30 years, in every style. Outside the shop he paints, takes photos and makes videos.</p>
@@ -231,7 +241,7 @@ footer a{color:var(--ink)}
       <article class="artist">
         <img src="photos/at-work.webp" width="720" height="798" alt="Marisa tattooing a client in rainbow glasses" loading="lazy" style="object-position:50% 25%">
         <div class="body">
-          <h3>Marisa Reyes</h3>
+          <div class="head"><h3>Marisa Reyes</h3><button class="btn ghost sm" type="button" data-pf="Marisa">Portfolio</button></div>
           <p class="big">7<small>years tattooing</small></p>
           <ul class="tags"><li>Color</li><li>All styles</li><li>Multi-media artist</li><li>Ray of sunshine</li></ul>
           <p>Marisa has been tattooing for 7 years. She tattoos in all styles and does a lot of bright color work.</p>
@@ -247,8 +257,8 @@ footer a{color:var(--ink)}
     <p class="orn">◆</p>
     <h2>Photos</h2>
     <div class="gal">
-      <img src="photos/gator-sun.webp" alt="Color tattoo of a smiling alligator, a palm tree and a sun on a calf" loading="lazy" width="600" height="750">
-      <img src="photos/moth-forearm.webp" alt="Traditional color moth and butterfly tattoos on a forearm" loading="lazy" width="600" height="750">
+      <img src="photos/gator-sun.webp" alt="Color tattoo of a smiling alligator, a palm tree and a sun on a calf, by Marisa" loading="lazy" width="600" height="750">
+      <img src="photos/moth-forearm.webp" alt="Traditional color moth and bat-faced monster tattoos on a forearm, by Darryn" loading="lazy" width="600" height="750">
       <img src="photos/rose-shoulder.webp" alt="Black and grey rose tattoo on a shoulder blade" loading="lazy" width="600" height="750">
       <img src="photos/get-what-you-get.webp" alt="The shop's gumball machine for Get What You Get tattoos, $60 color or black and grey" loading="lazy" width="600" height="750">
     </div>
@@ -384,6 +394,12 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
+<dialog class="pf" id="pfd" aria-labelledby="pft">
+  <div class="top"><h3 id="pft">Portfolio</h3><button class="btn ghost sm" type="button" id="pfx">Close</button></div>
+  <div class="grid" id="pfg"></div>
+  <p class="note" id="pfn"></p>
+</dialog>
+
 <footer class="band">
   <div class="wrap">
     <span class="home"><img src="raven-logo.webp" alt="" width="64" height="64">Raven Social Club</span>
@@ -451,6 +467,22 @@ footer a{color:var(--ink)}
     const b=document.getElementById("pgo");b.textContent="Sending...";
   });
   if(location.hash==="#shared"){document.getElementById("pok").textContent="Thanks! We got your photo.";setTimeout(()=>document.getElementById("share").scrollIntoView({block:"center"}),50);}
+
+  // Artist portfolios: add photo file names (in photos/) under each artist
+  const portfolio={
+    Darryn:{ig:"avisibleghost",photos:[["moth-forearm","Traditional color moth and bat-faced monster tattoos on a forearm"]]},
+    Marisa:{ig:"marisatattoos",photos:[["gator-sun","Color tattoo of a smiling alligator, a palm tree and a sun"]]}
+  };
+  const pfd=document.getElementById("pfd");
+  document.querySelectorAll("[data-pf]").forEach(b=>b.addEventListener("click",()=>{
+    const n=b.dataset.pf,p=portfolio[n];
+    document.getElementById("pft").textContent=n+"'s work";
+    document.getElementById("pfg").innerHTML=p.photos.map(([f,a])=>`<img src="photos/${f}.webp" alt="${a}" loading="lazy">`).join("");
+    document.getElementById("pfn").innerHTML=`More on Instagram at <a href="https://www.instagram.com/${p.ig}/">@${p.ig}</a>.`;
+    if(pfd.showModal)pfd.showModal();else pfd.setAttribute("open","");
+  }));
+  document.getElementById("pfx").addEventListener("click",()=>pfd.close?pfd.close():pfd.removeAttribute("open"));
+  pfd.addEventListener("click",e=>{if(e.target===pfd)pfd.close()});
 
   // Reviews: [stars, "quote", "Name", "Google" or "Yelp"]
   const revs=[
