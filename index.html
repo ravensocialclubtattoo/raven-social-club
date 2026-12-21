@@ -135,6 +135,11 @@ dialog.pf::backdrop{background:rgba(0,0,0,.8)}
 .ask{display:flex;flex-wrap:wrap;gap:18px;align-items:center;border-top:3px double var(--rule);padding-top:26px}
 .ask p{margin:0 auto 0 0;max-width:40ch;color:#d6d4cc}
 /* events */
+.promo{max-width:640px;margin:28px auto 8px;text-align:center;border:1px solid var(--acc2);outline:1px solid var(--acc2);outline-offset:-7px;padding:30px clamp(20px,4vw,40px);background:var(--bg2)}
+.promo .tag{margin:0 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);font-weight:600}
+.promo h3{font-size:32px;margin:0 0 8px}
+.promo .deal{font:400 26px/1.25 'IM Fell English',serif;color:var(--ink);margin:0 0 10px}
+.promo p{margin:0;color:#d6d4cc;text-wrap:balance}
 .evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:20px}
 .ev{border:1px solid var(--rule);display:grid;grid-template-columns:92px minmax(0,1fr);background:var(--bg2)}
 .ev .d{border-right:3px double var(--rule);display:grid;place-content:center;text-align:center;padding:12px 4px}
@@ -381,6 +386,12 @@ footer .wrap{justify-content:center;text-align:center;flex-direction:column}
     <p class="orn">◆</p>
     <h2>Promotions and Events</h2>
     <p>Promotions, paint nights, flash days and other events at the shop.</p>
+    <div class="promo">
+      <p class="tag">Ongoing</p>
+      <h3>Loyalty Program Punch Cards</h3>
+      <p class="deal">5 Tattoos = 1 Free Hour in the Chair</p>
+      <p>Each tattoo gets one punch. Session work is punched on a sliding scale based on the length of the work.</p>
+    </div>
     <div class="evs" id="evs"></div>
 
     <div class="join" id="signup">
@@ -530,7 +541,7 @@ footer .wrap{justify-content:center;text-align:center;flex-direction:column}
   const mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   const today=new Date();today.setHours(0,0,0,0);
   document.getElementById("evs").innerHTML=evs.map(([d,n,t,x])=>{const [y,m,dd]=d.split("-").map(Number);return [new Date(y,m-1,dd),n,t,x]})
-    .filter(e=>e[0]>=today).map(([d,n,t,x])=>`<article class="ev"><div class="d"><span>${mon[d.getMonth()]}</span><b>${d.getDate()}</b><span>${wd[d.getDay()]}</span></div><div class="b"><h3>${n}</h3><p class="when">${t}</p><p>${x}</p></div></article>`).join("")||"<p>Nothing scheduled right now. Sign up below to hear about the next one.</p>";
+    .filter(e=>e[0]>=today).map(([d,n,t,x])=>`<article class="ev"><div class="d"><span>${mon[d.getMonth()]}</span><b>${d.getDate()}</b><span>${wd[d.getDay()]}</span></div><div class="b"><h3>${n}</h3><p class="when">${t}</p><p>${x}</p></div></article>`).join("")||"<p>No events scheduled right now. Sign up below to hear about the next one.</p>";
   const MAIL="https://formsubmit.co/ajax/tattooravenclub@gmail.com";
   const send=async data=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(MAIL,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_template:"table",_captcha:"false",...data})});const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)==="true"}catch(e){return false}finally{clearTimeout(t)}};
   const post=form=>{try{HTMLFormElement.prototype.submit.call(form);return true}catch(e){return false}};
